@@ -1,0 +1,43 @@
+name: ie2027_recovery_rerun
+services:
+  mqtt:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    healthcheck:
+      test: ["CMD", "mosquitto_pub", "-h", "localhost", "-t", "health", "-m", "ready"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+  primary:
+    build: .
+    image: ie2027-recovery-rerun:local
+    pull_policy: never
+    command: ["python", "worker.py", "primary"]
+    depends_on:
+      mqtt:
+        condition: service_healthy
+    cpus: 0.5
+    restart: on-failure
+  standby:
+    image: ie2027-recovery-rerun:local
+    pull_policy: never
+    command: ["python", "worker.py", "standby"]
+    depends_on:
+      mqtt:
+        condition: service_healthy
+    cpus: 0.5
+    restart: on-failure
+  runner:
+    image: ie2027-recovery-rerun:local
+    pull_policy: never
+    depends_on:
+      mqtt:
+        condition: service_healthy
+      primary:
+        condition: service_started
+      standby:
+        condition: service_started
+    volumes:
+      - ./dataset:/dataset:ro
+      - ./results:/results

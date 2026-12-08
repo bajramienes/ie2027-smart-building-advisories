@@ -1,0 +1,148 @@
+{
+  "dataset": {
+    "train_rows": 387602,
+    "reserved_rows": 83058,
+    "test_rows": 83058,
+    "selected_block_indices": [
+      0,
+      7,
+      248,
+      427,
+      611,
+      664,
+      813,
+      829
+    ],
+    "reference_coverage": [
+      {
+        "total": 0,
+        "contention_window": 0,
+        "nominal_crash_window": 0
+      },
+      {
+        "total": 13,
+        "contention_window": 3,
+        "nominal_crash_window": 2
+      },
+      {
+        "total": 3,
+        "contention_window": 1,
+        "nominal_crash_window": 1
+      },
+      {
+        "total": 24,
+        "contention_window": 6,
+        "nominal_crash_window": 3
+      },
+      {
+        "total": 11,
+        "contention_window": 4,
+        "nominal_crash_window": 1
+      },
+      {
+        "total": 32,
+        "contention_window": 13,
+        "nominal_crash_window": 8
+      },
+      {
+        "total": 9,
+        "contention_window": 2,
+        "nominal_crash_window": 1
+      },
+      {
+        "total": 0,
+        "contention_window": 0,
+        "nominal_crash_window": 0
+      }
+    ]
+  },
+  "source": "/dataset/Bldg59_clean data/zone_co2.csv",
+  "zones": [
+    "zone_022_co2",
+    "zone_028_co2",
+    "zone_033_co2",
+    "zone_040_co2",
+    "zone_044_co2",
+    "zone_045_co2"
+  ],
+  "threshold": 458.0,
+  "seeds": [
+    11,
+    25,
+    125
+  ],
+  "phases": [
+    [
+      "early",
+      800,
+      800
+    ],
+    [
+      "mid",
+      1600,
+      800
+    ],
+    [
+      "final",
+      3200,
+      800
+    ]
+  ],
+  "tick_seconds": 0.08,
+  "advisory_deadline_seconds": 0.064,
+  "reward_weights": {
+    "on_time": 2.0,
+    "deadline_misses": -2.0,
+    "batch_delivered": 0.4,
+    "staleness": -0.25,
+    "routine_dropped": -0.025,
+    "worker_switches": -0.15
+  },
+  "freshness_limit_steps": 5,
+  "normal_routine_jobs": 10,
+  "reduced_routine_jobs": 2,
+  "episode_steps": 100,
+  "contention_steps_zero_based": [
+    35,
+    65
+  ],
+  "crash_step_zero_based": 40,
+  "simulated_restart_step_zero_based": 55,
+  "scenarios": {
+    "fault_free": [
+      null,
+      null
+    ],
+    "primary_contention": [
+      "cpu",
+      "primary"
+    ],
+    "standby_contention": [
+      "cpu",
+      "standby"
+    ],
+    "primary_crash": [
+      "crash",
+      "primary"
+    ],
+    "standby_crash": [
+      "crash",
+      "standby"
+    ]
+  },
+  "extra_cpu_seconds_by_block_cycle": [
+    0.018,
+    0.026,
+    0.034
+  ],
+  "test_starts": [
+    "2020-11-04T07:43:00",
+    "2020-11-04T19:23:00",
+    "2020-11-21T13:03:00",
+    "2020-12-03T23:23:00",
+    "2020-12-16T18:03:00",
+    "2020-12-20T10:23:00",
+    "2020-12-30T18:43:00",
+    "2020-12-31T21:23:00"
+  ]
+}
